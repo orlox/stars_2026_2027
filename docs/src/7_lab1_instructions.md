@@ -6,6 +6,8 @@ This assignment is due on the 28th of November 2026 at 23:59 Central European Ti
 
 There are three different parts to this assignment, the first two correspond to 1 point while the third one corresponds to 2 points of the grade for a total of 4.
 
+**IMPORTANT:** Owing to maintenance of the Gaia archive you might not be able to access the server to get your data. In case of that you can make use of the csv files provided at the bottom (thanks to Wout Hermans for providing these). Instructions for this are provided at the end of the assignment.
+
 ## Our local vicinity (1 point)
 
 We will first explore the local vicinity of the Sun and construct a color-magnitude diagram of nearby stars, also known as the Hertzsprung-Russel (HR) diagram. For reference, you can see how this diagram looks from a much larger sample of Gaia stars [here](https://sci.esa.int/web/gaia/-/60198-gaia-hertzsprung-russell-diagram). We will make use of the apparent magnitudes in the G, BP and RP bands together with measured parallaxes to infer the absolute magnitudes of each star in our sample, from which we will be able to plot our own color-magnitude diagram.
@@ -122,3 +124,15 @@ However, this will have significant contamination from foreground and background
 
 - By checking the parallaxes and proper motions `pmdec` and `pmra`, find a filter that allows you to isolate the cluster members for each of the clusters listed above. You can see the recording of class 6 as a guide. You can look for literature estimates of the distance to each cluster to confirm a correct identification.
 - Construct HR diagrams for all three clusters and overplot them together, including the location of the Sun. How does the main sequence differ between clusters? Based on this, which cluster of the three is the youngest and which is the oldest?
+
+## CSV data files
+
+In case the Gaia server is not available, you can download csv data files to carry out the assignment [here](assets/lab1/gaia_csv_data.tar.gz). To make use of it you will need to install the `CSV` package in your dataset, after which data can be loaded using:
+```julia
+using CSV, DataFrames
+df = CSV.read("1a_local_environment.csv", DataFrame)
+```
+The values read in this way will also not include information on units, so you can read individual columns directly rather than using `.val`:
+```julia
+parallax = df[!, :parallax]
+```
