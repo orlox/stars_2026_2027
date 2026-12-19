@@ -127,7 +127,7 @@ However, this will have significant contamination from foreground and background
 
 ## CSV data files
 
-In case the Gaia server is not available, you can download csv data files to carry out the assignment [here](assets/lab1/gaia_csv_data.tar.gz). To make use of it you will need to install the `CSV` package in your dataset, after which data can be loaded using:
+In case the Gaia server is not available, you can download csv data files to carry out the assignment [here](assets/7_lab1/gaia_csv_data.tar.gz). To make use of it you will need to install the `CSV` package in your dataset, after which data can be loaded using:
 ```julia
 using CSV, DataFrames
 df = CSV.read("1a_local_environment.csv", DataFrame)

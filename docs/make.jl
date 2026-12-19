@@ -38,6 +38,11 @@ makedocs(sitename="Stellar Structure and Evolution",
                 "Homology relations and the main-sequence (25/11/26)" => ["Notes" => "9_homology.md",
                                             "Exercises"=>"9_homology_problems.md",
                                             ],
+                "Beyond the main sequence (02/12/26)" => ["Notes" => "10_evolution.md",
+                                            "Exercises"=>"10_evolution_problems.md",
+                                            ],
+                "Assignment 2" => ["Instructions"=>"11_lab2_instructions.md",
+                                            ],
                 ],
     repo = "github.com/orlox/stars_2026_2027.git")
 
