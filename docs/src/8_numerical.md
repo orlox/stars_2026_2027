@@ -107,4 +107,65 @@ The pressure at $P(\tau=0)$ is given by $P_\mathrm{r}(\tau=0)$, but in many case
 
 ## The Henyey method
 
-TBD
+Now, let us recap the full problem. We have the following equations describing the structure of our star:
+
+$$\frac{\partial r}{\partial m}=\frac{1}{4\pi r^2 \rho}$$
+$$\frac{\partial P}{\partial m} = \frac{Gm}{4\pi r^2}$$
+$$\frac{\partial L}{\partial m} = \frac{\delta}{\rho}\frac{\partial P}{\partial t} - c_P\frac{\partial T}{\partial t} + \varepsilon_\text{nuc}$$
+
+Here for simplicity I assumed hydrostatic equilibrium, although the method described next can also be applied when there is a non-zero acceleration and radial motion. We also considered energy transport through convection and radiation, which provides an additional equation that relates the luminosity to the local properties of the star. This equation is normally written as an expression for the temperature gradient,
+$$\frac{\partial T}{\partial m} = -\frac{Gm}{4\pi r^4}\frac{T}{P}\nabla,\quad \nabla 
+\begin{cases}
+\nabla_\text{rad} & \nabla_\text{rad}\leq \nabla_\text{ad}\\
+\nabla_\text{MLT} & \nabla_\text{rad}> \nabla_\text{ad}\\
+\end{cases},
+$$
+where $\nabla_\text{rad}$ and $\nabla_\text{MLT}$ are the temperature gradients for purely radiative transport and the one derived from mixing length theory. In the case convection is efficient, one can approximate $\nabla_\text{MLT}\simeq \nabla_\text{ad}$, which is often the case for core convection.
+
+What we have not discussed is the equation describing the evolution of composition. This can be obtained from the nuclear reaction rates $r_{ij}$, where, if we consider the mass fraction of isotope $i$, $X_i$, its evolution will be given by
+
+$$\frac{\partial X_i}{\partial t} = \frac{m_i}{\rho}\left(-\sum_j (1+\delta_{ij})r_{ij} + \sum_{kl}r_{kl,i}\right) + \text{mix}.$$
+
+Here we denote by $r_{kl,i}$ the reactions that fuse $k$ and $l$ and produce the isotope in question. The delta Kronecker is required to account for reactions that add up to times the isotope $i$. In addition, mixing processes can affect this equation, such as convection, which for simplicity we denote here simply as "mix".
+
+When we attempt to solve these equations, we need to restrict ourselves to a finite set of isotopes and reactions, normally referred to as our network. Let us consider we have $I$ isotopes in total. Then our set of (4+I) variables for which we need to find a solution as a function of mass and time is:
+
+$$r, P, L, T, X_1,\dots,X_I$$
+
+and we have an equivalent number of differential equations. These are complimented by our boundary conditions, the two at the surface descibed in the previous section, and the two trivial ones at the core ($L(m=0)=0$ and $r(m=0)=0$). Owing to the high non-linearity of the equations, practical solutions mostly have to be done through computational simulations. The fundamental approximation we do for this is to discretize our system. Rather than describing a continuous fluid, we can approximate the star into radial zones with different masses $\delta m$ that we are evaluating at different moments in time separated by timesteps $\Delta t$ (both cell sizes and timesteps need not be constant). Based on this we can discretize out stellar structure equations, for instance, for the energy equation (third one listed above) we can express the residual at cell $i$ as the difference between the right and left hand sides:
+
+$$f_{3,i} = \frac{\partial L}{\partial m} - \varepsilon_\text{nuc} + c_P \frac{\partial T}{\partial t} - \frac{\delta}{\rho}\frac{\partial P}{\partial t},$$
+
+and a solution has to satisfy that $f_{3,i}=0$ in every cell, and the same for all residuals to the other equations. This is still describing the continuous structure through, but we can discretize this as
+
+$$f_{3,i}=\frac{L_{i+1}-L_{i}}{(\Delta m)_i} - \varepsilon_\text{nuc, i}+c_{P,i}\left(\frac{T_i - T_{i,\text{s}}}{\Delta t}\right) - \frac{\delta_i}{\rho_i}\left(\frac{P_i - P_{i,\text{s}}}{\Delta t}\right),$$
+
+where indeces indicate the zone number and $\text{s}$ is used to denote the value of a property at the start of the step. The standard approach to model forward in time a star by finding the values of the properties at all cells that make the residuals zero is called the Henyey method. It relies on having a starting point for the evolution (for instance, a polytropic structure constructed with a solution to the Lane-Emden equation), from which the model is evolved forward in finite timesteps. For this method, we put all of our residuals into a single vector,
+
+$$\vec{f}=(f_{1,1},f_{2,1},f_{3,1},\dots, f_{1,2}, f_{2,2}, f_{3,2},\dots f_{1,N},\dots),$$
+
+where $N$ is the number of cells used to model the star. Similarly, we put all our structure and composition variables into a large vector:
+
+$$\vec{x} = (r_1, P_1, L_1, T_1, X_{1,1}, X_{2,1},\dots r_N,\dots).$$
+
+Both $\vec{f}$ and $\vec{x}$ will have a size of $(4+I)\times N$, and the objective is to simultaneously find the value of all elements of $\vec{x}$ which resut in a solution, namely
+
+$$\vec{f}(\vec{x})=0.$$
+
+The Henyey method does this via a multidimensional Newton method. We can use as a first guess for $\vec{x}$ the properties at the start of the step, $\vec{x}_0=\vec{x}_\text{s}$. If we evaluate the residual this will lead to a non-zero value,
+
+$$\vec{f}(\vec{x}_0)=\vec{b}.$$
+
+We now wish to find a small variation, $\Delta \vec{x}$, such that $\vec{x}_0+\Delta \vec{x}$ becomes a solution,
+
+$$\vec{f}(\vec{x}_0 + \Delta \vec{x})=\vec{0}.$$
+
+If our timestep is sufficiently small, $\Delta \vec{x}$ should be a small correction to $\vec{x}_0$ so we can linearlize,
+
+$$\vec{f}(\vec{x}_0) + J\vec{f}_{\vec{x}_0}\cdot \Delta \vec{x} = \vec{0},$$
+
+where $J\vec{f}_{\vec{x}_0}$ is the jacobian of $\vec{f}$ evaluated at $\vec{x}_0$. This finally gives us a linear equation for $\Delta \vec{x}$,
+
+$$J\vec{f}_{\vec{x}_0} \cdot \Delta \vec{x} = - \vec{b}.$$
+
+Normally a single iteration is not sufficient, and one needs to perform a few Newton steps before a solution is reached to a proper tolerance. In this way the non-linear system of equations is turned into a series of linear algebra problems that we can solve with a computer in a straightforward way.
