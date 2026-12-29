@@ -94,17 +94,17 @@ Next, we will consider radiative energy transport. We have that
 
 $$\frac{\mathrm{d}(T_1^4)}{\mathrm{d}x}=-\frac{3\kappa_1 l_1 M_1}{16\pi^2 a c r_1^4},\tag{7.6}$$
 
-where we use $l=L(M)$ to reserve $L$ for the surface luminosity. We assume a general power-law form for the opacity,
+where we use $l=L(M)$ to reserve $L$ for the surface luminosity. We will assume a constant opacity, although more general results can also be derived considering a general power-law form for the opacity,
 
-$$\kappa = \kappa_0 \rho^a T^b. \tag{7.7}$$
+$$\kappa = \kappa_0 \rho^a T^b.$$
 
-For bound-free and free-free opacity, the Kramer's law indicates $a=1$ and $b=3.5$ in particular. As one of the exercises of today's session it is shown that $(7.5)$, $(7.6)$ and $(7.7)$ imply that
+For example, for bound-free and free-free opacity, the Kramer's law indicates $a=1$ and $b=3.5$ in particular. As one of the exercises of today's session it is shown that $(7.5)$ and $(7.6)$ imply that
 
 $$\left(\frac{T_1(x)}{T_2(x)}\right)^4=\frac{l_1(x)}{l_2(x)}\frac{M_1}{M_2}\frac{\kappa_1}{\kappa_2}\left(\frac{R_1}{R_2}\right)^{-4}.$$
 
 Further applying $(7.5)$ provides the homology relationship for luminosity:
 
-$$\boxed{\frac{l_1(x)}{l_2(x)}=\left(\frac{\mu_1}{\mu_2}\right)^4\left(\frac{M_1}{M_2}\right)^3\left(\frac{\kappa_1}{\kappa_2}\right)^{-1}}.\tag{7.8}$$
+$$\boxed{\frac{l_1(x)}{l_2(x)}=\left(\frac{\mu_1}{\mu_2}\right)^4\left(\frac{M_1}{M_2}\right)^3\left(\frac{\kappa_1}{\kappa_2}\right)^{-1}}.\tag{7.7}$$
 
 From this we see that the surface luminosity of homologous models scales steeply with mass,
 
@@ -131,9 +131,10 @@ All terms in parenthesis are not functions of $x$ given $(7.3)$ and $(7.5)$ so w
 
 $$\frac{l_1(x)}{l_2(x)}=\frac{M_1}{M_2}\frac{\rho_1}{\rho_2}\left(\frac{T_1}{T_2}\right)^\nu.$$
 
-But we already have homology relationships for $l(x)$ (eq. $(7.8)$), $\rho(x)$ (eq. $(7.3)$) and $T(x)$ (eq. $(7.5)$). If we make use of these we get
+But we already have homology relationships for $l(x)$ (eq. $(7.7)$), $\rho(x)$ (eq. $(7.3)$) and $T(x)$ (eq. $(7.5)$). If we make use of these we get
 
-$$\left(\frac{\mu_1}{\mu_2}\right)^4\left(\frac{M_1}{M_2}\right)^3\left(\frac{\kappa_1}{\kappa_2}\right)^{-1}=\frac{M_1}{M_2}\cdot \frac{M_1}{M_2}\left(\frac{R_1}{R_2}\right)^{-3}\cdot \left(\frac{\mu_1}{\mu_2}\right)^\nu\left(\frac{M_1}{M_2}\right)^\nu\left(\frac{R_1}{R_2}\right)^{-\nu},$$
+$$\left(\frac{\mu_1}{\mu_2}\right)^4\left(\frac{M_1}{M_2}\right)^3\left(\frac{\kappa_1}{\kappa_2}\right)^{-1}=$$
+$$\frac{M_1}{M_2}\cdot \frac{M_1}{M_2}\left(\frac{R_1}{R_2}\right)^{-3}\cdot \left(\frac{\mu_1}{\mu_2}\right)^\nu\left(\frac{M_1}{M_2}\right)^\nu\left(\frac{R_1}{R_2}\right)^{-\nu},$$
 
 From which we get a direct relationship between the mass and the radius,
 
@@ -167,17 +168,17 @@ We can also make use of our surface boundary conditions to determine the propert
 
 A simple thing we can check is how stars transition from PP to CNO burning being dominant as we consider higher masses. In particular we have from zero-age main-sequence homology that the central temperature scales with mass as
 
-$$T_\mathrm{c}\propto M^{-0.29}\;\mathrm{(PP)},\;M^{-1.4}\;\mathrm{(CNO)}.$$
+$$T_\mathrm{c}\propto M^{0.57}\;\mathrm{(PP)},\;M^{0.19}\;\mathrm{(CNO)}.$$
 
 If we consider the ratio between the energy generation rates from PP and CNO, we find that
 
 $$\frac{\varepsilon_{\mathrm{PP,c}}}{\varepsilon_{\mathrm{CNO,c}}}=\frac{\varepsilon_{\mathrm{0,PP}\rho_\mathrm{c}}T_\mathrm{c}^{\nu,\mathrm{PP}}}{\varepsilon_{\mathrm{0,CNO}}\rho_\mathrm{c}T_\mathrm{c}^{\nu,\mathrm{CNO}}}\propto T_\mathrm{c}^{\nu,\mathrm{PP}- \nu,\mathrm{CNO}},\tag{10.4}$$
 
-where we distinguish between the power exponents for PP ($\nu,\mathrm{PP}\simeq 4$) and CNO burning ($\nu,\mathrm{CNO}\simeq 18$). Let us assume that at a certain mass burning is completely dominated by the PP chain, such that the relationship $T_\mathrm{c}\propto M^{-0.29}$ for PP burning holds and $(10.4)$ gives
+where we distinguish between the power exponents for PP ($\nu,\mathrm{PP}\simeq 4$) and CNO burning ($\nu,\mathrm{CNO}\simeq 18$). Let us assume that at a certain mass burning is completely dominated by the PP chain, such that the relationship $T_\mathrm{c}\propto M^{0.57}$ for PP burning holds and $(10.4)$ gives
 
 $$\frac{\varepsilon_{\mathrm{PP,c}}}{\varepsilon_{\mathrm{CNO,c}}}\propto M^{0.57(\nu,\mathrm{PP}- \nu,\mathrm{CNO})}.$$
 
-The exponent is significantly smaller than zero, meaning that there is a narrow range in masses where there is a switch between PP burning being absolutely dominant and CNO burning being the one dominating energy generation. This also serves to justify our use of either PP burning or CNO burning for the scaling of $\varepsilon_\mathrm{nuc}$.
+The exponent is significantly smaller than unity, meaning that there is a narrow range in masses where there is a switch between PP burning being absolutely dominant and CNO burning being the one dominating energy generation. This also serves to justify our use of either PP burning or CNO burning for the scaling of $\varepsilon_\mathrm{nuc}$.
 
 The shift from PP to CNO drives an important change on how energy is transported in stellar interiors. Stars with masses similar to the Sun have radiative cores and convective envelopes, while the inverse is the case for more massive stars, the shift being around $1.5M_\odot$. Stars below $\sim0.5M_\odot$ are completely convective during the main sequence. 
 

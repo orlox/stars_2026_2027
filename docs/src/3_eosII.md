@@ -204,7 +204,7 @@ Finally, we can return to our discussion in the previous class concerning the ev
   $$\log T = D + \frac{1}{3}\log\rho.$$
 Of course there is a soft transition between non-relativistic degeneracy and extremely relativistic degeneracy, just as there is a soft transition between an ideal gas and a degenerate one. These relationships help us understand where these transitions are located. With this we can now understand the regions of non-relativistic and extremely-relativistic degeneracy introduced in the diagram of the previous class.
 
-![Degeneracy at solar core](assets/2_eosI/log_T_rho.svg)
+![Evolution in the central density-central temperature diagram](assets/2_eosI/log_T_rho.svg)
 
 Critical to stellar evolution is that a contracting star will follow a trajectory where approximately (see Equation 2.10 from previous class)
 
